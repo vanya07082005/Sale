@@ -2,8 +2,200 @@
 {% load static %}
 
 {% block content %}
+<style>
+    /* Стили для приветственного блока */
+    .welcome-section {
+        background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+        color: white;
+        padding: 4rem 2rem;
+        border-radius: 20px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(106, 17, 203, 0.3);
+    }
 
-<div class="container my-5 ">
+        .welcome-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        .welcome-section::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -30%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            animation: float 20s infinite linear reverse;
+        }
+
+    @keyframes float {
+        0% {
+            transform: rotate(0deg) translateY(0px);
+        }
+
+        100% {
+            transform: rotate(360deg) translateY(20px);
+        }
+    }
+
+    .welcome-title {
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .welcome-text {
+        font-size: 1.2rem;
+        line-height: 1.6;
+        max-width: 800px;
+        margin: 0 auto 2rem;
+        opacity: 0.9;
+    }
+
+    .welcome-btn {
+        background: white;
+        color: #6a11cb;
+        padding: 1rem 2.5rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 50px;
+        border: none;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+    }
+
+        
+
+
+        
+
+    /* Стили для карточек категорий */
+    .category-card {
+        border: none;
+        border-radius: 20px;
+        overflow: hidden;
+        height: 100%;
+        transition: all 0.4s ease;
+        background: white;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        position: relative;
+    }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
+            background-size: 200% 100%;
+            animation: gradient 3s ease infinite;
+        }
+
+    @keyframes gradient {
+        0% {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+
+    .category-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .category-icon {
+        font-size: 3rem;
+        margin-bottom: 1.5rem;
+        display: inline-block;
+        background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .category-title {
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: #2d3748;
+        margin-bottom: 1rem;
+        position: relative;
+        display: inline-block;
+    }
+
+        
+    .category-text {
+        color: #718096;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+    }
+
+    .category-btn {
+        background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+        color: white;
+        border: none;
+        padding: 0.8rem 2rem;
+        border-radius: 25px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+        .category-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.3);
+            color: white;
+        }
+
+    .card-body {
+        padding: 2rem;
+    }
+
+    /* Адаптивность */
+    @media (max-width: 768px) {
+        .welcome-title {
+            font-size: 2.5rem;
+        }
+
+        .welcome-text {
+            font-size: 1rem;
+        }
+
+        .category-icon {
+            font-size: 2.5rem;
+        }
+
+        .category-title {
+            font-size: 1.5rem;
+        }
+    }
+   
+</style>
+<div class="container my-5 " style="border-top: 10px solid #6362bb !important; border-bottom: 1px dotted #69d9e0 !important; border-radius: 5px ">
     <div id="myCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="2000">
         <div class="carousel-indicators">
             <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="0" class="active"></button>
@@ -12,7 +204,7 @@
         </div>
         <div class="carousel-inner rounded">
             <div class="carousel-item active">
-                <img src="{% static 'app/content/banner1.jpg'%}" class="d-block w-100" alt="Первый слайд" style="height: 400px; object-fit: contain; background-color: #ffffff; padding: 30px 0px 5px 0px;">
+                <img src="{% static 'app/content/banner1.jpg'%}" class="d-block w-100" alt="Первый слайд" style="height: 400px; object-fit: contain; background-color: #ffffff; padding: 30px 0px 30px 0px !important;">
                 <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
                     <p class="mb-0">
                         <a href="{% url 'blog' %}" class="text-white text-decoration-none">
@@ -22,7 +214,7 @@
                 </div>
             </div>
             <div class="carousel-item">
-                <img src="{% static 'app/content/banner2.jpg'%}" class="d-block w-100" alt="Второй слайд" style="height: 400px; object-fit: contain; background-color: #ffffff; padding: 30px 0px 5px 0px;">
+                <img src="{% static 'app/content/banner2.jpg'%}" class="d-block w-100" alt="Второй слайд" style="height: 400px; object-fit: contain; background-color: #ffffff; padding: 30px 0px 30px 0px !important;">
                 <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
                     <p class="mb-0">
                         <a href="{% url 'blog' %}" class="text-white text-decoration-none">
@@ -32,7 +224,7 @@
                 </div>
             </div>
             <div class="carousel-item">
-                <img src="{% static 'app/content/banner3.jpg'%}" class="d-block w-100" alt="Третий слайд" style="height: 400px; object-fit: contain; background-color: #ffffff; padding: 30px 0px 5px 0px;">
+                <img src="{% static 'app/content/banner3.jpg'%}" class="d-block w-100" alt="Третий слайд" style="height: 400px; object-fit: contain; background-color: #ffffff; padding: 30px 0px 30px 0px !important;">
                 <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
                     <p class="mb-0">
                         <a href="{% url 'blog' %}" class="text-white text-decoration-none">
@@ -53,55 +245,68 @@
     </div>
 </div>
 
-<div class="jumbotron bg-light p-5 rounded-3 mb-5">
-    <h1 class="display-4">GadgetFlow</h1>
-    <p class="lead">Добро пожаловать в лучший интернет-магазин электроники! У нас вы найдете smartphones, ноутбуки, компьютеры, аксессуары и многое другое по выгодным ценам.</p>
-    <hr class="my-4">
-    <p class="lead">
-        <a class="btn btn-primary btn-lg" href="{% url 'blog' %}" role="button">Перейти к покупкам &raquo;</a>
+<!-- Подключаем Font Awesome для иконок -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<!-- Приветственный блок -->
+<div class="welcome-section text-center mb-5">
+    <h1 class="welcome-title">GadgetFlow</h1>
+    <p class="welcome-text">
+        Добро пожаловать в лучший интернет-магазин электроники!
+        У нас вы найдете смартфоны, ноутбуки, компьютеры, аксессуары
+        и многое другое по выгодным ценам.
     </p>
+    <a class="welcome-btn" href="{% url 'blog' %}" role="button">
+        <i class="fas fa-shopping-bag me-2"></i>Перейти к покупкам
+    </a>
 </div>
 
+<!-- Категории товаров -->
 <div class="row g-4 mb-5">
     <div class="col-md-4">
-        <div class="card h-100 bg-info text-white">
-            <div class="card-body">
-                <h2 class="card-title">Смартфоны</h2>
-                <p class="card-text">
+        <div class="category-card">
+            <div class="card-body text-center">
+                <i class="fas fa-mobile-alt category-icon"></i>
+                <h3 class="category-title">Смартфоны</h3>
+                <p class="category-text">
                     Инновационные смартфоны с продвинутыми камерами, мощными процессорами
                     и яркими дисплеями для работы и развлечений.
                 </p>
-            </div>
-            <div class="card-footer bg-transparent border-0">
-                <a class="btn btn-outline-light" href="{% url 'blog' %}">Смотреть каталог &raquo;</a>
+                <a class="category-btn" href="{% url 'blog' %}">
+                    <i class="fas fa-eye me-1"></i>Смотреть каталог
+                </a>
             </div>
         </div>
     </div>
+
     <div class="col-md-4">
-        <div class="card h-100 bg-info text-white ">
-            <div class="card-body">
-                <h2 class="card-title">Ноутбуки</h2>
-                <p class="card-text">
+        <div class="category-card">
+            <div class="card-body text-center">
+                <i class="fas fa-laptop category-icon"></i>
+                <h3 class="category-title">Ноутбуки</h3>
+                <p class="category-text">
                     Современные ноутбуки с оптимальным сочетанием производительности, автономности
                     и эргономики для мобильного образа жизни.
                 </p>
-            </div>
-            <div class="card-footer bg-transparent border-0">
-                <a class="btn btn-outline-light" href="{% url 'blog' %}">Смотреть каталог &raquo;</a>
+                <a class="category-btn" href="{% url 'blog' %}">
+                    <i class="fas fa-eye me-1"></i>Смотреть каталог
+                </a>
             </div>
         </div>
     </div>
+
     <div class="col-md-4">
-        <div class="card h-100 bg-info text-white">
-            <div class="card-body">
-                <h2 class="card-title">Компьютеры</h2>
-                <p class="card-text">
+        <div class="category-card">
+            <div class="card-body text-center">
+                <i class="fas fa-desktop category-icon"></i>
+                <h3 class="category-title">Компьютеры</h3>
+                <p class="category-text">
                     Производительные стационарные компьютеры и моноблоки для решения
                     профессиональных задач и требовательных приложений.
                 </p>
-            </div>
-            <div class="card-footer bg-transparent border-0">
-                <a class="btn btn-outline-light" href="{% url 'blog' %}">Смотреть каталог &raquo;</a>
+                <a class="category-btn" href="{% url 'blog' %}">
+                    <i class="fas fa-eye me-1"></i>Смотреть каталог
+                </a>
             </div>
         </div>
     </div>

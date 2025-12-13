@@ -1,149 +1,244 @@
 {% extends "app/layout.html" %}
 {% load static %}
+
 {% block content %}
 <style>
     h1 {
         background-color: rgb(120, 166, 177);
         color: white;
         text-shadow: 3px 3px 1px rgb(0, 0, 0);
-        margin: 20px 0px;
-        padding: 3px 10px;
+        border-radius: 5px;
     }
 
-    .sup {
-        background: linear-gradient(to right,rgb(163 227 237),rgb(138, 234, 178),rgb(231, 224, 237));
-        margin: 10px 0px;
-        display: flex;
-        justify-content: flex-start;
-        align-items: flex-start;
-        width: 100%;
-        padding: 10px 15px 10px 15px;
-    }
-
-        .sup img {
-            width: 200px;
-            height: 180px;
-            margin: 10px 30px 10px 0px;
-            border: 5px solid rgb(163, 168, 255);
-            padding: 10px;
-            border-radius: 10px;
-            object-fit: contain;
-            background-color: #ffffff;
-        }
-
-            .sup img:hover {
-                box-shadow: 5px 15px 35px rgb(163, 168, 255);
-                transform: translateY(10px);
-                transition: 0.1s;
-            }
-
-    /* Стили для поиска */
-    .search-container {
-        margin: 20px 0;
-        padding: 15px;
-        background: linear-gradient(to right, #e3f2fd, #f3e5f5);
+    .product-card {
+        background: linear-gradient(to right, rgb(163 227 237), rgb(138, 234, 178), rgb(231, 224, 237));
         border-radius: 10px;
-        display: flex;
-        gap: 10px;
-        align-items: center;
+        padding: 15px;
     }
 
-    .search-input {
-        flex: 1;
-        padding: 10px 15px;
-        border: 2px solid rgb(120, 166, 177);
-        border-radius: 25px;
-        font-size: 16px;
-        outline: none;
+    .product-image {
+        width: 180px;
+        height: 180px;
+        padding: 8px;
+        border-radius: 10px;
+        object-fit: contain;
+        transition: all 0.3s ease;
+        display: block;
     }
 
-        .search-input:focus {
-            box-shadow: 0 0 10px rgba(120, 166, 177, 0.5);
+        .product-image:hover {
+            box-shadow: 5px 15px 35px rgb(163, 168, 255);
+            transform: translateY(-5px);
         }
 
-    .search-btn {
-        background-color: rgb(120, 166, 177);
-        color: white;
-        border: none;
-        padding: 10px 20px;
-        border-radius: 25px;
-        cursor: pointer;
-        font-size: 16px;
+    .search-container {
+        background: linear-gradient(to right, #b7e3eb, #f3e5f5);
+        border-radius: 10px;
+        margin-bottom:10px;
     }
-
-        .search-btn:hover {
-            background-color: rgb(100, 146, 157);
-            transform: translateY(-2px);
-            transition: 0.2s;
-        }
 
     .search-results {
-        margin: 10px 0;
-        padding: 10px;
         background: linear-gradient(to right, #a1c0d7, #e5c4ea);
-        border-radius: 5px;
+        border-radius: 10px;
         border-left: 4px solid #25a6ca;
+    }
+
+    .price-box {
+        background-color: #91f1a1;
+        border: 2px solid rgb(142, 219, 233);
+        border-radius: 8px;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 50px;
+        font-weight: 600 ;
+        width: 100%;
+    }
+
+    .price-amount {
+        color: rgb(50, 100, 120);
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .details-btn-box {
+        background: linear-gradient(to right, rgb(154, 221, 220), rgb(153, 212, 211));
+        border: 2px solid rgb(100, 150, 170);
+        border-radius: 8px;
+        text-align: center;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 50px;
+    }
+
+
+        .details-btn-box:hover {
+            background: #4ba4bd;
+            border-color: rgb(80, 130, 150);
+            transform: translate3d(0, 2px, 0);
+            box-shadow: 0 4px 8px rgba(100, 146, 157, 0.3);
+        }
+
+    .details-link {
+        color: #222c58;
+        text-decoration: none;
+        font-weight: 600;
+        display: block;
+        width: 100%;
+    }
+
+        .details-link:hover {
+            color:white;
+            text-decoration: none;
+        }
+
+    /* Контейнер для картинки с белым фоном */
+    .image-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: white;
+        border-radius: 10px;
+        border: 3px solid #90a2f7;
+        padding: 10px;
+        width: 100%;
+    }
+
+    /* Для телефона: белый фон на всю ширину, картинка по центру */
+    @media (max-width: 767px) {
+        .image-wrapper {
+            padding: 15px;
+        }
+    }
+
+    /* Для планшетов и компьютеров: фон адаптируется к колонке */
+    @media (min-width: 768px) {
+        .image-wrapper {
+            min-height: 200px;
+        }
+    }
+
+    /* Оптимизация для tablet */
+    @media (max-width: 991px) and (min-width: 768px) {
+        .product-card .row {
+            flex-wrap: wrap;
+        }
     }
 </style>
 
-<h1>{{ title }}</h1>
+<div class="container">
+    <h1 class="py-2 px-3 mb-4 mt-3 fs-3">{{ title }}</h1>
 
-<!-- Форма поиска -->
-<div class="search-container">
-    <form method="get" action="{% url 'blog' %}" style="display: flex; width: 100%; gap: 10px;">
-        <input type="text"
-               name="search"
-               class="search-input"
-               placeholder="Поиск товаров по названию..."
-               value="{{ search_query }}"
-               autocomplete="off">
-        <button type="submit" class="search-btn">
-            🔍 Поиск
-        </button>
-    </form>
+    <!-- Форма поиска -->
+    <div class="search-container p-3">
+        <form method="get" action="{% url 'blog' %}" class="row g-2">
+            <div class="col-9  col-xl-10">
+                <input type="text"
+                       name="search"
+                       class="form-control"
+                       placeholder="Поиск товаров по названию..."
+                       value="{{ search_query }}"   
+                       autocomplete="off"
+                       style="border: 2px solid rgb(120, 166, 177); border-radius: 25px; padding: 10px 20px;">
+            </div>
+            <div class="col-3 col-xl-2">
+                <button type="submit" class="btn w-100"
+                        style="background-color: rgb(120, 166, 177); color: white; border: none; border-radius: 25px; padding: 10px 8px;">
+                    🔍 Поиск
+                </button>
+            </div>
+        </form>
+    </div>
 
-</div>
+    <!-- Результаты поиска -->
+    {% if search_query %}
+    <div class="search-results p-3 mb-3">
+        <strong>Результаты поиска для: "{{ search_query }}"</strong>
+        <p class="mb-0 mt-2">Найдено товаров: {{ posts|length }}</p>
+        {% if posts|length == 0 %}
+        <p class="mb-0 mt-2">😔 Товары по вашему запросу не найдены</p>
+        {% endif %}
+    </div>
+    {% endif %}
 
-<!-- Результаты поиска -->
-{% if search_query %}
-<div class="search-results">
-    <strong>Результаты поиска для: "{{ search_query }}"</strong>
-    <p>Найдено товаров: {{ posts|length }}</p>
-    {% if posts|length == 0 %}
-    <p>😔 Товары по вашему запросу не найдены</p>
+    <!-- Список товаров -->
+    {% for post in posts %}
+    <div class="product-card mb-3">
+        <div class="row align-items-start">
+            <!-- Картинка с белым фоном +1 колонка -->
+            <div class="col-12 col-md-4 col-lg-3 mb-3 mb-md-0">
+                <div class="image-wrapper">
+                    <a href="{% url 'blogpost' parametr=post.id %}" class="d-block">
+                        <img src="{{ post.image.url }}"
+                             alt="Картинка товара"
+                             class="product-image">
+                    </a>
+                </div>
+            </div>
+
+            <!-- Описание и цена/кнопка -1 колонка -->
+            <div class="col-12 col-md-8 col-lg-9">
+                <div class="row h-100">
+                    <!-- Описание +2 колонки (стало больше) -->
+                    <div class="col-12 col-lg-9 mb-3 mb-lg-0">
+                        <div class="h-100">
+                            <h2 class="h5 mb-2">{{ post.title }}</h2>
+                            <p class="mb-0 text-secondary">
+                                {{ post.description|truncatechars:350 }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Цена и кнопка -2 колонки (стало меньше) -->
+                    <div class="col-12 col-lg-3">
+                        <div class="d-flex flex-column h-100 justify-content-center">
+                            <div class="row g-2">
+                                <div class="col-6 col-lg-12 mb-2 mb-lg-3">
+                                    <div class="price-box h-100">
+                                        <p class="price-amount mb-0">
+                                            {{ post.price }} <span class="fs-6">₽</span>
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-12">
+                                    <div class="details-btn-box h-100">
+                                        <a href="{% url 'blogpost' parametr=post.id %}"
+                                           class="details-link">
+                                            Подробнее
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <!-- Сообщение если товаров нет -->
+    <div class="text-center p-5 rounded-3" style="background-color: #f8f9fa;">
+        <h3 class="h5 mb-3">😔 Товары не найдены</h3>
+        <p class="mb-0 text-muted">
+            Попробуйте изменить поисковый запрос или
+            <a href="{% url 'blog' %}" class="text-decoration-none">посмотреть все товары</a>
+        </p>
+    </div>
+    {% endfor %}
+
+    <!-- Кнопка "Показать все" если есть поисковый запрос -->
+    {% if search_query and posts|length > 0 %}
+    <div class="text-center my-4">
+        <a href="{% url 'blog' %}"
+           class="btn px-4 py-2"
+           style="background-color: rgb(120, 166, 177); color: white; border: none;">
+            Показать все товары
+        </a>
+    </div>
     {% endif %}
 </div>
-{% endif %}
-
-<!-- Список товаров -->
-{% for post in posts %}
-<div class="sup">
-    <a href="{% url 'blogpost' parametr=post.id %}">
-        <img src="{{ post.image.url }}" alt="Картинка товара" />
-    </a>
-    <div>
-        <h2>{{ post.title }}</h2>
-        <h6><i>Товар выведен на рынок {{ post.posted }}</i></h6>
-        <p>{{ post.description }}</p>
-        <p><b style="background-color:rgb(175, 245, 209)">{{ post.price }} руб</b></p>
-        <p><a href="{% url 'blogpost' parametr=post.id %}">Подробнее о товаре</a></p>
-    </div>
-</div>
-{% empty %}
-<!-- Сообщение если товаров нет -->
-<div style="text-align: center; padding: 40px; background-color: #f8f9fa; border-radius: 10px;">
-    <h3>😔 Товары не найдены</h3>
-    <p>Попробуйте изменить поисковый запрос или <a href="{% url 'blog' %}">посмотреть все товары</a></p>
-</div>
-{% endfor %}
-
-<!-- Кнопка "Показать все" если есть поисковый запрос -->
-{% if search_query and posts|length > 0 %}
-<div style="text-align: center; margin: 20px 0;">
-    <a href="{% url 'blog' %}" class="btn btn-default" style="padding: 10px 20px;">
-        Показать все товары
-    </a>
-</div>
-{% endif %}
 
 {% endblock %}

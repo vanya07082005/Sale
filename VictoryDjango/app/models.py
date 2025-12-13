@@ -12,18 +12,40 @@ from django.contrib.auth.models import User
 
 class Blog(models.Model):
     title=models.CharField(max_length=70,unique_for_date="posted",verbose_name="Заголовок")
-    description=models.CharField(verbose_name="Краткое описание",max_length=200)
-    price=models.DecimalField(verbose_name="Цена",max_digits=10,  # максимальное количество цифр
-        decimal_places=0,  # количество знаков после запятой
+    description=models.TextField(verbose_name="Краткое описание",max_length=200)
+    price=models.DecimalField(verbose_name="Цена",max_digits=10,
+        decimal_places=0,
         null=True,)
     content=models.TextField(verbose_name="Полное описание")
     posted=models.DateTimeField(default=datetime.now,db_index=True,verbose_name="Опубликован")
     author = models.ForeignKey(User, null=True, blank=True, on_delete = models.SET_NULL, verbose_name = "Автор")
-    image=models.FileField(default="temp.jpg",verbose_name="Путь к картинке")
+    image=models.FileField(default="temp.jpg",verbose_name="Главная картинка (обязательно)")
+    image2=models.FileField(verbose_name="Картинка 2 (необязательно)", blank=True, null=True)
+    image3=models.FileField(verbose_name="Картинка 3 (необязательно)", blank=True, null=True)
+    image4=models.FileField(verbose_name="Картинка 4 (необязательно)", blank=True, null=True)
+    image5=models.FileField(verbose_name="Картинка 5 (необязательно)", blank=True, null=True)
+    
     def get_absolute_url(self):
         return reverse("blogpost",args=[str(self.id)])
+    
+    def get_images(self):
+        """Возвращает список всех изображений товара (без пустых)"""
+        images = []
+        if self.image:
+            images.append(self.image)
+        if self.image2:
+            images.append(self.image2)
+        if self.image3:
+            images.append(self.image3)
+        if self.image4:
+            images.append(self.image4)
+        if self.image5:
+            images.append(self.image5)
+        return images
+    
     def __str__(self):
         return self.title
+    
     class Meta:
         db_table="Posts"
         ordering=["-posted"]
@@ -54,8 +76,8 @@ class Order(models.Model):
     product = models.ForeignKey(Blog, on_delete=models.CASCADE, verbose_name="Товар")
     customer_name = models.CharField(max_length=100, verbose_name="ФИО покупателя")
     phone = models.CharField(max_length=20, verbose_name="Номер телефона")
-    quantity = models.IntegerField(default=1, verbose_name="Количество")
-    address = models.TextField(verbose_name="Адрес доставки")
+    quantity = models.IntegerField(default=1, verbose_name="Количество    ")
+    address = models.TextField(verbose_name="Адрес доставки ")
     order_date = models.DateTimeField(default=datetime.now, verbose_name="Дата заказа")
     
     def __str__(self):

@@ -2,40 +2,302 @@
 
 {% block content %}
 <style>
-    /* Для всех текстовых полей */
-    textarea, input[type="text"] {
-        width: 100%;
-        max-width: 950px;
-        height: 100px;
-        padding: 10px;
-        font-size: 14px;
-        border: 1px solid #ccc;
-        border-radius: 4px;
-        resize: vertical; /* Разрешить изменение размера только по вертикали */
+    /* Дополнительные стили для текстовых полей */
+    textarea {
+        resize: vertical;
+        min-height: 100px;
     }
 
-    /* Только для текстовых областей (textarea) */
-   
-
-    /* Только для обычных текстовых полей */
-    input[type="text"] {
-        height: 40px;
-        width: 100%;
-        max-width: 950px;
-    }
     h2 {
-        background: linear-gradient( to right, rgb(50, 152, 211),rgb(218, 241, 243));
-        color:white;
-        padding:10px;
+        background: linear-gradient(to right, rgb(50, 152, 211), rgb(159, 50, 185));
+        color: white;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     }
+
+    .required-field label::after {
+        content: " *";
+        color: #dc3545;
+    }
+
+    /* Добавляем скроллбар для поля краткого описания */
+    #id_description {   
+        min-height: 80px !important;
+        height:100px;
+
+    }
+    
 </style>
-<h2>Добавить товар</h2>
-<form method="post" enctype="multipart/form-data">
-    {% csrf_token %}
-    <div>
-        {{blogform.as_p}}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-10">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4 p-md-5">
+                    <h2 class="text-center mb-4">Добавить товар</h2>
+
+                    <form method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+                        {% csrf_token %}
+
+                        <div class="row g-3">
+                            <!-- Первая колонка -->
+                            <div class="col-md-7">
+                                <div class="mb-3 required-field">
+                                    {{ blogform.title.label_tag }}
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="fas fa-heading"></i>
+                                        </span>
+                                        {{ blogform.title }}
+                                    </div>
+                                    {% if blogform.title.help_text %}
+                                    <div class="form-text">{{ blogform.title.help_text }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="mb-3 required-field">
+                                    {{ blogform.description.label_tag }}
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="fas fa-align-left"></i>
+                                        </span>
+                                        {{ blogform.description }}
+                                    </div>
+                                    {% if blogform.description.help_text %}
+                                    <div class="form-text">{{ blogform.description.help_text }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="mb-3">
+                                    {{ blogform.price.label_tag }}
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="fas fa-tag"></i>
+                                        </span>
+                                        {{ blogform.price }}
+                                        <span class="input-group-text">₽</span>
+                                    </div>
+                                    {% if blogform.price.help_text %}
+                                    <div class="form-text">{{ blogform.price.help_text }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- Вторая колонка -->
+                            <div class="col-md-5">
+                                <div class="mb-5 required-field">
+                                    {{ blogform.content.label_tag }}
+                                    <div class="input-group">
+                                        <span class="input-group-text align-items-start pt-2">
+                                            <i class="fas fa-file-alt"></i>
+                                        </span>
+                                        {{ blogform.content }}
+                                    </div>
+                                    {% if blogform.content.help_text %}
+                                    <div class="form-text">{{ blogform.content.help_text }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Картинки товара -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <h4 class="mb-3 text-primary">
+                                    <i class="fas fa-images me-2"></i>Изображения товара
+                                </h4>
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    Главная картинка обязательна, остальные можно добавить по желанию.
+                                </div>
+
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div class="mb-3 required-field">
+                                            {{ blogform.image.label_tag }}
+                                            <div class="input-group">
+                                                {{ blogform.image }}
+                                            </div>
+                                            {% if blogform.image.help_text %}
+                                            <div class="form-text">{{ blogform.image.help_text }}</div>
+                                            {% endif %}
+                                        </div>
+
+                                        <div class="mb-3">
+                                            {{ blogform.image2.label_tag }}
+                                            <div class="input-group">
+                                                {{ blogform.image2 }}
+                                            </div>
+                                            {% if blogform.image2.help_text %}
+                                            <div class="form-text">{{ blogform.image2.help_text }}</div>
+                                            {% endif %}
+                                        </div>
+
+                                        <div class="mb-3">
+                                            {{ blogform.image3.label_tag }}
+                                            <div class="input-group">
+                                                {{ blogform.image3 }}
+                                            </div>
+                                            {% if blogform.image3.help_text %}
+                                            <div class="form-text">{{ blogform.image3.help_text }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            {{ blogform.image4.label_tag }}
+                                            <div class="input-group">
+                                                {{ blogform.image4 }}
+                                            </div>
+                                            {% if blogform.image4.help_text %}
+                                            <div class="form-text">{{ blogform.image4.help_text }}</div>
+                                            {% endif %}
+                                        </div>
+
+                                        <div class="mb-3">
+                                            {{ blogform.image5.label_tag }}
+                                            <div class="input-group">
+                                                {{ blogform.image5 }}
+                                            </div>
+                                            {% if blogform.image5.help_text %}
+                                            <div class="form-text">{{ blogform.image5.help_text }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Кнопки -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <a href="{% url 'blog' %}" class="btn btn-outline-secondary">
+                                        <i class="fas fa-arrow-left me-2"></i>Назад
+                                    </a>
+
+                                    <button type="submit" class="btn btn-success btn-lg px-4">
+                                        <i class="fas fa-save me-2"></i>Сохранить товар
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
     </div>
-    <button type="submit" class="save btn btn-default"> Сохранить товар </button>
-</form>
+</div>
+
+<!-- Подключаем Font Awesome для иконок -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<!-- JavaScript для валидации и улучшения UX -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Добавляем классы Bootstrap ко всем элементам формы
+        const inputs = document.querySelectorAll('input, textarea, select');
+        inputs.forEach(input => {
+            if (!input.classList.contains('form-control')) {
+                input.classList.add('form-control');
+            }
+        });
+
+        // Особые обработки для файловых полей
+        const fileInputs = document.querySelectorAll('input[type="file"]');
+        fileInputs.forEach(input => {
+            input.classList.remove('form-control');
+            input.classList.add('form-control-file', 'form-control');
+        });
+
+        // Валидация формы
+        const form = document.querySelector('form');
+        form.addEventListener('submit', function (event) {
+            let isValid = true;
+            const requiredFields = document.querySelectorAll('.required-field input, .required-field textarea');
+
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                    field.classList.add('is-invalid');
+
+                    // Добавляем сообщение об ошибке
+                    if (!field.nextElementSibling || !field.nextElementSibling.classList.contains('invalid-feedback')) {
+                        const errorDiv = document.createElement('div');
+                        errorDiv.className = 'invalid-feedback';
+                        errorDiv.textContent = 'Это поле обязательно для заполнения';
+                        field.parentNode.appendChild(errorDiv);
+                    }
+                } else {
+                    field.classList.remove('is-invalid');
+                    field.classList.add('is-valid');
+                }
+            });
+
+            if (!isValid) {
+                event.preventDefault();
+                event.stopPropagation();
+
+                // Прокрутка к первой ошибке
+                const firstError = document.querySelector('.is-invalid');
+                if (firstError) {
+                    firstError.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
+                }
+            }
+        });
+
+        // Реакция на ввод в обязательных полях
+        const requiredInputs = document.querySelectorAll('.required-field input, .required-field textarea');
+        requiredInputs.forEach(input => {
+            input.addEventListener('input', function () {
+                if (this.value.trim()) {
+                    this.classList.remove('is-invalid');
+                    this.classList.add('is-valid');
+                } else {
+                    this.classList.remove('is-valid');
+                }
+            });
+        });
+
+        // Подсветка обязательных полей при загрузке
+        requiredInputs.forEach(input => {
+            if (input.value.trim()) {
+                input.classList.add('is-valid');
+            }
+        });
+
+        // Ограничение для поля описания
+        const descriptionField = document.querySelector('#id_description');
+        if (descriptionField) {
+            const counter = document.createElement('small');
+            counter.className = 'text-muted float-end mt-1';
+            counter.id = 'description-counter';
+            descriptionField.parentNode.appendChild(counter);
+
+            function updateCounter() {
+                const length = descriptionField.value.length;
+                counter.textContent = `${length}/200 символов`;
+
+                if (length > 190) {
+                    counter.className = 'text-warning float-end mt-1';
+                } else if (length > 200) {
+                    counter.className = 'text-danger float-end mt-1';
+                } else {
+                    counter.className = 'text-muted float-end mt-1';
+                }
+            }
+
+            descriptionField.addEventListener('input', updateCounter);
+            updateCounter();
+        }
+
+    });
+</script>
 
 {% endblock %}

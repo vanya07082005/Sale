@@ -65,8 +65,18 @@ class CommentForm (forms.ModelForm):
 class BlogForm (forms.ModelForm):
     class Meta:
         model = Blog # используемая модель
-        fields = ('title','description','price','content','image') # заполняемые поля
-        labels = {'title':"Название",'description':"Краткое описание",'price':"Цена",'content':"Полное описание",'image':"Картинка"} # метки к полям формы 
+        fields = ('title','description','price','content','image','image2','image3','image4','image5') # заполняемые поля
+        labels = {
+            'title':"Название",
+            'description':"Краткое описание",
+            'price':"Цена",
+            'content':"Полное описание",
+            'image':"Главная картинка (обязательно)",
+            'image2':"Картинка 2 (необязательно)",
+            'image3':"Картинка 3 (необязательно)",
+            'image4':"Картинка 4 (необязательно)",
+            'image5':"Картинка 5 (необязательно)"
+        }
 
 
 
@@ -80,8 +90,8 @@ class OrderForm(forms.ModelForm):
         labels = {
             'customer_name': "ФИО покупателя",
             'phone': "Номер телефона", 
-            'quantity': "Количество",
-            'address': "Адрес доставки"
+            'quantity': "Количество    ",
+            'address': "Адрес доставки "
         }
         widgets = {
             'quantity': forms.NumberInput(attrs={'min': 1, 'value': 1}),

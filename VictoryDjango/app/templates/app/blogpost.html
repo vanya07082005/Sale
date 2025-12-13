@@ -1,26 +1,18 @@
+<!-- blogpost.html -->
 {% extends "app/layout.html" %}
+{% load static %}
+
 {% block content %}
 <style>
-    textarea {
-        width: 100%;
-        max-width: 100vw;
-        height: 100px;
-        padding: 20px;
-        font-size: 14px;
-        border: 1px solid #ccc;
-        border-radius: 10px;
-        resize: vertical; /* Разрешить изменение размера только по вертикали */
-    }
-
     .block1 {
-        background-color: rgb(184 235 242);
+        background-color: rgb(223 232 242);
         padding: 4px 10px;
         border-radius: 10px;
         border: 1px solid #ccc;
     }
 
         .block1 p {
-            background: rgb(248, 248, 248);
+            background: rgb(206 243 211);
             border: 1px dashed rgb(143 203 211);
             border-radius: 10px;
             padding: 10px;
@@ -31,27 +23,14 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
+        flex-wrap: wrap;
     }
 
-    img {
-        margin: 10px 30px 10px 0px; /* Отступы вокруг картинки */
-        border: 2px solid rgb(184 235 242);
-        border-radius: 10px;
-        padding: 10px;
-        box-shadow: 1px 1px 20px rgb(143 203 211);
-        background-color: white;
-    }
-
-    .contain {
+    .product-container {
         border: 1px solid #ccc;
-        display: flex;
-        justify-content: flex-start;
-        align-items: flex-start;
-        background: linear-gradient(to right,#c0d4dd,#c1ebeb);
-        width: 100%;
-        margin: 15px 0; /* вертикальные отступы 15px, горизонтальные 0 */
-        padding: 20px 15px; /* внутренние отступы 20px сверху/снизу, 15px слева/справа */
+        background: linear-gradient(to right,#d1cdd1,#9bb0f6);
         border-radius: 10px;
+        padding: 20px 15px;
     }
 
     h2 {
@@ -60,63 +39,243 @@
         text-shadow: 1px 1px 1px #373371;
     }
 
-    .contain p {
-        margin: 12px 20px 10px 10px;
+    .order-btn {
+        padding: 10px 50px 10px 10px;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 5px;
+    }
+
+    /* Стили для карусели */
+    .carousel-wrapper {
+        width: 100%;
+        margin: 0 auto 30px;
+        background: linear-gradient(to right,#b3b1d9,#2c36a7,#e93a85);
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        padding: 20px;
+    }
+
+    .carousel-container {
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .carousel-item img {
+        width: 100%;
+        min-height: 400px !important;
+        height: 500px !important;
+        object-fit: contain;
+        background-color: white;
+        border-radius: 10px;
+        padding: 50px !important;
+        border: 2px solid rgb(184 235 242);
+        box-shadow: 1px 1px 20px rgb(143 203 211);
+    }
+
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon {
+        background-color: rgba(0,0,0,0.5);
+        border-radius: 50%;
+        padding: 15px;
+    }
+
+    .carousel-indicators button {
+        width: 12px !important;
+        height: 12px !important;
+        border-radius: 50%;
+        margin: 0 5px;
     }
 </style>
 
-<h2> {{post_1.title}} </h2>
-<div class="contain">
-    {% if post_1.image and post_1.image.url != '/media/temp.jpg' %}
-    <img src="{{ post_1.image.url }}" alt="Картинка товара" width="300" />
-    {% endif %}
-    <p>{{post_1.content|linebreaksbr}} </p> {# вывод текста по абзацам#}
-</div>
+<div class="container">
+    <h2 class="mb-4 text-center">{{post_1.title}}</h2>
 
+    <!-- Карусель изображений -->
+    <div class="carousel-wrapper">
+        <div class="carousel-container">
+            {% with images=post_1.get_images %}
+            {% if images %}
+            <div id="productCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+                <!-- Индикаторы -->
+                {% if images|length > 1 %}
+                <div class="carousel-indicators">
+                    {% for image in images %}
+                    <button type="button"
+                            data-bs-target="#productCarousel"
+                            data-bs-slide-to="{{ forloop.counter0 }}"
+                            class="{% if forloop.first %}active{% endif %}"
+                            aria-label="Slide {{ forloop.counter }}"></button>
+                    {% endfor %}
+                </div>
+                {% endif %}
 
-<!-- Добавьте в blogpost.html перед кнопкой "Назад" -->
+                <!-- Слайды -->
+                <div class="carousel-inner">
+                    {% for image in images %}
+                    <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                        <img src="{{ image.url }}"
+                             alt="Картинка товара {{ forloop.counter }}"
+                             class="d-block w-100">
+                    </div>
+                    {% endfor %}
+                </div>
 
-
-<hr />
-<div style="text-align: left; margin: 20px 0;">
-    <a href="{% url 'order_create' product_id=post_1.id %}"
-       class="btn btn-success"  
-       style="padding: 10px 50px 10px 10px; font-size: 16px; font-weight: bold; border-radius: 5px;">
-        🛒 Оформить заказ
-    </a>
-</div>
-
-
-{% if user.is_authenticated %}
-<form method="POST">
-    {% csrf_token %} {# защита от атак CSRF#}
-    <div>
-        <!-- Выводим метку и поле отдельно -->
-        <p>
-            <label for="{{ form.text.id_for_label }}">{{ form.text.label }}:</label>
-        </p>
-        <p>
-            {{ form.text }}
-        </p>
-        <button type="submit" class="save btn btn-default" style=" border-radius: 5px;">Отправить комментарий</button>
+                <!-- Кнопки управления -->
+                {% if images|length > 1 %}
+                <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Предыдущий</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#productCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Следующий</span>
+                </button>
+                {% endif %}
+            </div>
+            {% endif %}
+            {% endwith %}
+        </div>
     </div>
-</form>
-{% else %}
-<h3> Для добавления своего комментария, пожалуйста, авторизуйтесь </h3>
-{% endif %}
 
-<hr />
-<hr />
-{% for comment in comments %}
-<div class="block1">
-    <div class="header"> <b>&nbsp;&nbsp;&nbsp;&#128100; {{comment.author}}</b> <i>{{comment.date}}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</i> </div>
-    <p> {{comment.text|linebreaksbr}} </p>
-    <hr />
+    <!-- Описание товара -->
+    <div class="product-container mb-4">
+        <div class="row">
+            <div class="col-12">
+                <h4 class="mb-3">Описание товара:</h4>
+                <p class="mb-0">{{post_1.content|linebreaksbr}}</p>
+
+                {% if post_1.price %}
+                <div class="mt-3 pt-3 border-top">
+                    <h5 class="text-success">Цена: {{ post_1.price }} руб.</h5>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <hr class="my-4" />
+
+    <!-- Кнопка заказа -->
+    <div class="mb-4">
+        <a href="{% url 'order_create' product_id=post_1.id %}"
+           class="btn btn-success order-btn">
+            🛒 Оформить заказ
+        </a>
+    </div>
+
+    <!-- Форма комментария -->
+    {% if user.is_authenticated %}
+    <form method="POST" class="mb-4">
+        {% csrf_token %}
+        <div class="mb-3">
+            <p class="mb-2">
+                <label for="{{ form.text.id_for_label }}">{{ form.text.label }}:</label>
+            </p>
+            <p class="mb-3">
+                {{ form.text }}
+            </p>
+            <button type="submit" class="btn btn-primary" style="border-radius: 5px;">
+                Отправить комментарий
+            </button>
+        </div>
+    </form>
+    {% else %}
+    <h3 class="mb-4 text-center">Для добавления своего комментария, пожалуйста, авторизуйтесь</h3>
+    {% endif %}
+
+    <hr class="my-4" />
+
+    <!-- Комментарии -->
+    <h4 class="mb-3">Комментарии:</h4>
+    {% for comment in comments %}
+    <div class="block1 mb-3">
+        <div class="header">
+            <div class="d-flex justify-content-between w-100">
+                <div class="me-3">
+                    <b>&#128100; {{comment.author}}</b>
+                </div>
+                <div class="text-end">
+                    <i>{{comment.date}}</i>
+                </div>
+            </div>
+        </div>
+        <p class="mt-2 mb-0">{{comment.text|linebreaksbr}}</p>
+        <hr class="my-2" />
+    </div>
+    {% empty %}
+    <p class="text-muted text-center">Пока нет комментариев. Будьте первым!</p>
+    {% endfor %}
+
+    <!-- Кнопка назад -->
+    <p class="mt-4 text-center">
+        <a href="{% url 'blog' %}" class="btn btn-outline-secondary">
+            Назад к каталогу
+        </a>
+    </p>
 </div>
-{% endfor %}
 
-<p><a href="{% url 'blog' %}">Назад</a></p>
+<!-- JavaScript для карусели -->
+<script>
+    // Адаптивность для карусели
+    function adjustCarousel() {
+        const carouselImages = document.querySelectorAll('.carousel-item img');
+        const carouselWrapper = document.querySelector('.carousel-wrapper');
+
+        // Синхронизируем ширину карусели с шириной описания
+        const productContainer = document.querySelector('.product-container');
+        if (productContainer && carouselWrapper) {
+            carouselWrapper.style.width = productContainer.offsetWidth + 'px';
+        }
+
+        // Настраиваем высоту изображений
+        carouselImages.forEach(img => {
+            if (window.innerWidth < 768) {
+                img.style.height = '250px';
+                img.style.padding = '10px';
+            } else if (window.innerWidth < 992) {
+                img.style.height = '350px';
+                img.style.padding = '15px';
+            } else {
+                img.style.height = '400px';
+                img.style.padding = '20px';
+            }
+        });
+    }
+
+    // Адаптивность для текстового поля комментария
+    function adjustTextarea() {
+        const textareas = document.querySelectorAll('textarea');
+        textareas.forEach(textarea => {
+            if (window.innerWidth < 576) {
+                textarea.style.height = '80px';
+                textarea.style.padding = '10px';
+            } else if (window.innerWidth < 768) {
+                textarea.style.height = '90px';
+                textarea.style.padding = '15px';
+            } else {
+                textarea.style.height = '100px';
+                textarea.style.padding = '20px';
+            }
+        });
+    }
+
+    // Инициализация
+    document.addEventListener('DOMContentLoaded', function () {
+        adjustCarousel();
+        adjustTextarea();
+
+        // Автоматическое переключение слайдов каждые 4 секунды
+        const carousel = new bootstrap.Carousel(document.getElementById('productCarousel'), {
+            interval: 4000,
+            wrap: true
+        });
+    });
+
+    window.addEventListener('resize', function () {
+        adjustCarousel();
+        adjustTextarea();
+    });
+</script>
 
 {% endblock %}
-
-
